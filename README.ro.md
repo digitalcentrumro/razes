@@ -40,4 +40,4 @@ Copiile de siguranță și restaurarea: [docs/backup-si-restaurare.md](docs/back
 
 Răzeș este un instrument de evidență. Nu ține loc de consultanță juridică, fiscală sau contabilă și nu înlocuiește actele oficiale.
 
-Dezvoltat de [DIGITAL CENTRUM SRL](https://digitalcentrum.ro) · [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro). Pentru instalare, adaptări sau alte proiecte, scrieți-ne.
+Dezvoltat de **Digital Centrum S.R.L** · [www.digitalcentrum.ro](https://www.digitalcentrum.ro) · [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro). Pentru instalare, adaptări sau alte proiecte, scrieți-ne.

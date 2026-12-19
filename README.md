@@ -87,4 +87,4 @@ Issues and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Se
 
 Răzeș is a record-keeping tool. It is not legal, tax or accounting advice and does not replace official documents; the statute, the law and the people running the assembly decide.
 
-Developed by [DIGITAL CENTRUM SRL](https://digitalcentrum.ro) · [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro)
+Developed by **Digital Centrum S.R.L** · [www.digitalcentrum.ro](https://www.digitalcentrum.ro) · [contact@digitalcentrum.ro](mailto:contact@digitalcentrum.ro)
