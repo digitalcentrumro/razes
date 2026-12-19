@@ -227,7 +227,9 @@ export function UploadDocument({
     if (!DOC_TYPES[extOf(f.name)]) return void showError(t("Se pot încărca PDF, imagini (JPG, PNG, WEBP, HEIC) și fișiere Word sau Excel."));
     if (f.size > DOC_MAX_FILE) return void showError(t("Fișierul are peste 15 MB. Scanați-l la o rezoluție mai mică."));
     if (free !== undefined && f.size > free)
-      return void showError(t("Arhiva obștii a ajuns la limita stabilită pentru această instalare. Ștergeți documente vechi sau cereți administratorului să o mărească."));
+      return void showError(
+        t("Arhiva obștii a ajuns la limita stabilită pentru această instalare. Ștergeți documente vechi sau cereți administratorului să o mărească."),
+      );
     // A title still as it was filled in from the previous file follows the new file; one typed by hand stays.
     const auto = !v.title || (file && v.title === titleFromFileName(file.name));
     setFile(f);

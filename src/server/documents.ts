@@ -93,7 +93,9 @@ export async function createDocument(orgId: string, userId: string, file: { name
   if (file.data.length > DOC_MAX_FILE) throw new DomainError("Fișierul „{name}” are peste 15 MB. Scanați-l la o rezoluție mai mică.", { name: file.name });
   if (!contentMatchesExtension(ext, file.data)) throw new DomainError("Conținutul fișierului „{name}” nu se potrivește cu tipul lui.", { name: file.name });
   if (use.used + file.data.length > use.limit)
-    throw new DomainError("Arhiva obștii a ajuns la limita stabilită pentru această instalare. Ștergeți documente vechi sau cereți administratorului să o mărească.");
+    throw new DomainError(
+      "Arhiva obștii a ajuns la limita stabilită pentru această instalare. Ștergeți documente vechi sau cereți administratorului să o mărească.",
+    );
   await checkLinks(orgId, meta);
   const toBucket = !!bucketConfig();
   return db.transaction(async (tx) => {
