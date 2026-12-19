@@ -1,0 +1,5 @@
+# Răzeș (the software) — security contact (RFC 9116). See SECURITY.md in https://github.com/digitalcentrumro/razes
+Contact: mailto:contact@digitalcentrum.ro
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: ro, en, hu
+Policy: https://github.com/digitalcentrumro/razes/blob/main/SECURITY.md

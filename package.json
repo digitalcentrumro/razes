@@ -1,0 +1,90 @@
+{
+  "name": "razes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Răzeș: the member register, general assemblies and firewood/dividend distributions for Romanian forest and pasture commons (obști, composesorate, asociații urbariale). Free, open source, self-hosted.",
+  "license": "AGPL-3.0-only",
+  "author": "DIGITAL CENTRUM SRL <contact@digitalcentrum.ro> (https://digitalcentrum.ro)",
+  "homepage": "https://razes.ro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/digitalcentrumro/razes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/digitalcentrumro/razes/issues"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "brand:export": "node scripts/brand-export.mjs",
+    "reset-password": "node scripts/reset-password.mjs",
+    "restore-backup": "node scripts/restore-backup.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@better-auth/drizzle-adapter": "1.7.30",
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/hanken-grotesk": "^5.3.1",
+    "@phosphor-icons/react": "^2.1.10",
+    "archiver": "^7",
+    "better-auth": "1.7.30",
+    "class-variance-authority": "^0.7.1",
+    "cmdk": "^1.1.1",
+    "cn": "^0.5.2",
+    "drizzle-orm": "0.45.4",
+    "exceljs": "^4.4.0",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "postgres": "^4.3.0",
+    "qrcode": "^1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "shadcn": "^4.24.1",
+    "sonner": "^2.0.8",
+    "tw-animate-css": "^1.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/archiver": "^6.0.4",
+    "@types/node": "^24.19.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
+    "drizzle-kit": "0.31.11",
+    "jszip": "^3.10.2",
+    "satori": "^0.65.0",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24"
+  },
+  "pnpm": {
+    "overrides": {
+      "exceljs>unzipper": "^0.12.5",
+      "exceljs>uuid": "^11.1.1",
+      "archiver-utils>glob": "^14.0.6",
+      "@esbuild-kit/core-utils>esbuild": "^0.25.0"
+    }
+  }
+}

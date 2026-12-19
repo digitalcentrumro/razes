@@ -1,0 +1,29 @@
+name: Problemă / Bug
+description: Ceva nu merge cum ar trebui.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Nu scrieți aici date reale ale membrilor** (nume, adrese, cote, documente). Folosiți date inventate sau obștea-exemplu din demo."
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce s-a întâmplat
+      description: Ce ați făcut, ce ați așteptat și ce a apărut.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versiunea Răzeș
+      description: Contul meu → Instalare → Versiunea.
+  - type: dropdown
+    id: install
+    attributes:
+      label: Instalare
+      options: [Windows (instalator), Docker, Railway, Server Linux, Din codul sursă]
+  - type: textarea
+    id: more
+    attributes:
+      label: Alte detalii
+      description: Capturi de ecran (fără date reale), mesajul de eroare, jurnalul (Windows: %LOCALAPPDATA%\Razes\data\razes.log).

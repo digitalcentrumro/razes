@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problemă de securitate
+    url: mailto:contact@digitalcentrum.ro
+    about: Scrieți-ne direct, nu într-un issue public (vezi SECURITY.md).
+  - name: Instalare sau adaptări pentru obștea voastră
+    url: https://digitalcentrum.ro
+    about: DIGITAL CENTRUM SRL dezvoltă Răzeș.

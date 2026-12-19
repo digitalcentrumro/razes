@@ -1,0 +1,45 @@
+# Răzeș with PostgreSQL, for a server. Copy .env.docker.example to .env, fill it in, then:
+#
+#   docker compose up -d
+#
+# Open http://<server>:3000 and follow the setup. For a single computer the built-in database is enough:
+# docker run -d -p 3000:3000 -v razes-data:/data razes (see docs/deployment/docker.md).
+services:
+  razes:
+    build: .
+    image: razes:latest
+    restart: unless-stopped
+    ports:
+      - "${RAZES_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: postgres://razes:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/razes
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-}
+      # Daily backups of the whole database into the razes-backups volume (see docs/backup-si-restaurare.md).
+      RAZES_BACKUP_DIR: /backups
+    volumes:
+      - razes-data:/data
+      - razes-backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: razes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: razes
+    volumes:
+      - razes-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U razes -d razes"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  razes-data:
+  razes-db:
+  razes-backups:

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "razes-oss-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "3418"],
+      "port": 3418
+    },
+    {
+      "name": "razes-oss-demo",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "cross-env", "DEMO_READONLY=true", "DATABASE_URL=pglite://memory", "next", "dev", "--port", "3421"],
+      "port": 3421
+    }
+  ]
+}

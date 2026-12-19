@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+/*
+ * The phone/tablet layout is separate from the desktop one: every mobile rule lives behind `mobile:` (< 1024px) and
+ * mobile-only elements are hidden with `desk:hidden`, so nothing at 1024px and wider changes.
+ */
+@custom-variant mobile (@media (width < 1024px));
+
+/* Where notifications sit: above the bottom tab bar on phones and tablets (it is hidden from 1024px up). */
+:root {
+  --toast-bottom: 1.5rem;
+}
+@media (width < 1024px) {
+  :root {
+    --toast-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+@custom-variant desk (@media (width >= 1024px));
+
+@theme inline {
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
+  --text-page: 2rem;
+  --text-page--line-height: 1.15;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.3;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-tape: var(--tape);
+  --color-tape-tick: var(--tape-tick);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+}
+
+:root {
+  --background: oklch(0.995 0.002 120);
+  --foreground: oklch(0.23 0.014 145);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.014 145);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.014 145);
+  /* Reserve spruce for the next action, focus and selected items. */
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: oklch(0.965 0.006 120);
+  --secondary-foreground: oklch(0.27 0.02 150);
+  --muted: oklch(0.965 0.006 120);
+  --muted-foreground: oklch(0.44 0.014 140);
+  --accent: oklch(0.955 0.008 120);
+  --accent-foreground: oklch(0.23 0.014 145);
+  --destructive: oklch(0.49 0.17 27);
+  --border: oklch(0.915 0.007 120);
+  --input: oklch(0.635 0.015 140);
+  --ring: oklch(0.47 0.09 158);
+  --radius: 0.5rem;
+  --brand: oklch(0.47 0.09 158);
+  --brand-soft: oklch(0.955 0.025 158);
+  --brand-foreground: oklch(0.99 0.005 158);
+  --warning: oklch(0.46 0.1 65);
+  --warning-soft: oklch(0.965 0.035 80);
+  --tape: oklch(0.925 0.045 85);
+  --tape-tick: oklch(0.55 0.05 70);
+  --sidebar: oklch(0.975 0.005 120);
+  --sidebar-foreground: oklch(0.23 0.014 145);
+  --sidebar-primary: oklch(0.47 0.09 158);
+  --sidebar-primary-foreground: oklch(0.99 0.005 158);
+  --sidebar-accent: oklch(0.94 0.008 120);
+  --sidebar-accent-foreground: oklch(0.23 0.014 145);
+  --sidebar-border: oklch(0.915 0.007 120);
+  --sidebar-ring: oklch(0.47 0.09 158);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /*
+   * The whole UI is sized in rem, so it scales from one number: 15px on a 1280px-wide screen, growing with
+   * the viewport width to 24px on 4K (portrait monitors scale by their width too). The text-size switch
+   * (data-text on <html>, cookie razes_text) multiplies it for people who need larger text.
+   */
+  html {
+    @apply font-sans;
+    --text-scale: 1;
+    font-size: calc(clamp(15px, 0.35vw + 10.5px, 24px) * var(--text-scale));
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-text="lg"] {
+    --text-scale: 1.125;
+  }
+  html[data-text="xl"] {
+    --text-scale: 1.25;
+  }
+  /*
+   * Phones and tablets: a fixed 16px base (the size iOS needs to not zoom into a focused field), times the text-size
+   * choice. Room is kept at the bottom for the app's tab bar and the phone's home indicator.
+   */
+  @media (width < 1024px) {
+    html {
+      font-size: calc(16px * var(--text-scale));
+      scroll-padding-top: 4.5rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  :where(button, select, summary, [role="button"]):not(:disabled) {
+    cursor: pointer;
+  }
+  :where(h1, h2, h3, p, dd) {
+    overflow-wrap: anywhere;
+  }
+  :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    min-width: 0;
+  }
+  .tabular,
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .register {
+    @apply w-full text-base;
+    & thead {
+      @apply bg-sidebar text-left font-semibold text-muted-foreground;
+    }
+    & th {
+      @apply py-3 font-semibold;
+    }
+    & tbody > tr {
+      @apply border-b border-border last:border-0 hover:bg-brand-soft/50;
+    }
+    & td {
+      @apply py-2.5;
+      overflow-wrap: break-word;
+    }
+  }
+  .filters {
+    @apply flex max-w-full flex-wrap items-center gap-1 rounded-lg bg-muted p-1;
+    & button {
+      @apply min-h-9 rounded-md px-3 font-medium text-muted-foreground hover:text-foreground;
+    }
+    & button:is([aria-selected="true"], [aria-pressed="true"]) {
+      @apply bg-card font-semibold text-brand shadow-xs;
+    }
+  }
+  /* Phones: filter chips stay on one line and scroll sideways instead of stacking into a block. */
+  @media (width < 1024px) {
+    .filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      & button {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* Remain visible even on custom triggers that suppress the browser outline. */
+:where(a, button, input[type="checkbox"], input[type="radio"], summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 0.14rem solid var(--ring);
+  outline-offset: 0.14rem;
+}
+
+/* Inside popovers and menus the focus ring stays within the control, never over the panel edge or a neighbour. */
+:where([data-slot="popover-content"], [data-slot="dropdown-menu-content"]) :where(button, a, [role="radio"]):focus-visible {
+  outline-offset: -0.2rem;
+}
+
+/* Tab panels receive focus only to be read by screen readers: no ring around the whole panel. */
+:where([role="tabpanel"]):focus-visible {
+  outline: none;
+}
+
+/*
+ * Text fields show focus inside their own border (a 2px spruce border), never as a ring or outline that spills
+ * outside the field and over the edge of popovers and panels.
+ */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea):focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+:where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [data-slot="input-group-control"], [data-slot="command-input"]),
+    select,
+    textarea
+  ):focus-visible,
+:where([data-slot="input-group"]):has(:focus-visible) {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+/* Fixed document metadata must stay independent of screen zoom. */
+.document-page {
+  /* Column titles, dates and figures never break inside a word ("Modificar/e", "12.06.200/1"): the column widens. */
+  & th,
+  & td.tabular {
+    white-space: nowrap;
+  }
+  & .text-xs {
+    font-size: 9pt;
+    line-height: 1.5;
+  }
+  & thead {
+    display: table-header-group;
+    border-block: 1px solid currentColor;
+  }
+  & tr {
+    break-inside: avoid;
+  }
+  & h1,
+  & h2,
+  & header {
+    break-after: avoid;
+  }
+  /* Only a word longer than its column breaks; "anywhere" let the table squeeze columns into broken words. */
+  & :is(td, th) {
+    overflow-wrap: break-word;
+  }
+}
+
+/* Phones: the A4 page keeps its printed width; FitDocumentsToScreen zooms it to the screen. */
+@media screen and (width < 1024px) {
+  .document-page {
+    width: 800px;
+    max-width: none;
+  }
+}
+
+@media print {
+  .document-page {
+    zoom: 1 !important;
+  }
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+    /* Page numbers on every sheet (Chrome/Edge 131+; other browsers ignore it): long lists go out as loose sheets. */
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-size: 8pt;
+      color: #555;
+    }
+  }
+  .no-print {
+    display: none !important;
+  }
+  /* With "Background graphics" on, the off-white app background would print as a grey box under a short last page. */
+  html,
+  body {
+    background: #fff !important;
+  }
+  html {
+    font-size: 11px;
+  }
+}
+
+/* Home page feature tour: the active tab's progress line. */
+@keyframes tour-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,16 @@
+name: Idee / Funcție nouă
+description: Ceva care ar ajuta obștea voastră.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: De ce aveți nevoie
+      description: Ce faceți acum (pe hârtie, în Excel) și ce ar trebui să facă Răzeș.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipul obștii
+      options: [Composesorat / obște pe cote, Obște egalitară (devălmașă), Asociație urbarială, Ocol silvic / contabil, Altul]
